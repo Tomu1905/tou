@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Album bí mật 💘</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(to bottom right, #fff0f5, #f0fff0);
+      text-align: center;
+      overflow-x: hidden;
+    }
+    .hidden { display: none; }
+    h2 { margin-top: 120px; color: #ff5f9e; }
+    input[type="password"] {
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+    }
+    button {
+      padding: 10px 20px;
+      border: none;
+      border-radius: 8px;
+      background-color: #ff5f9e;
+      color: white;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+    button:hover { background-color: #ff7fb0; }
+    .heart-float {
+      position: fixed;
+      color: #ff6b9b;
+      font-size: 20px;
+      animation: floatUp 4s linear forwards;
+      opacity: 0.8;
+      pointer-events: none;
+      z-index: 999;
+    }
+    @keyframes floatUp {
+      0% { transform: translateY(0) scale(1); opacity: 1; }
+      100% { transform: translateY(-200px) scale(1.5); opacity: 0; }
+    }
+    .video-box {
+      margin-top: 40px;
+    }
+  </style>
+</head>
+<body>
+
+<!-- LAYER 1 -->
+<div id="layer1">
+  <h2>🔒 Mật khẩu 1</h2>
+  <p>Your Birthday</p>
+  <input type="password" id="pw1">
+  <button onclick="check1()">Enter</button>
+</div>
+
+<!-- LAYER 2 -->
+<div id="layer2" class="hidden">
+  <h2>🔒 Mật khẩu 2</h2>
+  <p>My Birthday</p>
+  <input type="password" id="pw2">
+  <button onclick="check2()">Enter</button>
+</div>
+
+<!-- LAYER 3 -->
+<div id="layer3" class="hidden">
+  <h2>🔒 Mật khẩu 3</h2>
+  <p>The Crystal Ball</p>
+  <input type="password" id="pw3">
+  <button onclick="check3()">Enter</button>
+</div>
+
+<!-- CONTENT -->
+<div id="content" class="hidden">
+  <h1 style="color:#ff5f9e; margin-top:30px;">💖</h1>
+
+  <div class="video-box">
+    <video width="1000" controls>
+      <source src="video.mp4" type="video/mp4">
+    </video>
+  </div>
+</div>
+
+<script>
+function check1(){
+  if(document.getElementById("pw1").value === "01112007"){
+    layer1.classList.add("hidden");
+    layer2.classList.remove("hidden");
+  } else alert("Sai mật khẩu 1 😅");
+}
+function check2(){
+  if(document.getElementById("pw2").value === "19052007"){
+    layer2.classList.add("hidden");
+    layer3.classList.remove("hidden");
+  } else alert("Sai mật khẩu 2 😅");
+}
+function check3(){
+  if(document.getElementById("pw3").value.toLowerCase() === "01112024"){
+    layer3.classList.add("hidden");
+    content.classList.remove("hidden");
+    setInterval(createFloatingHeart, 800);
+  } else alert("Sai mật khẩu 3 😅");
+}
+function createFloatingHeart() {
+  const heart = document.createElement("div");
+  heart.classList.add("heart-float");
+  heart.textContent = "❤";
+  heart.style.left = Math.random()*100 + "vw";
+  heart.style.top = "100vh";
+  heart.style.fontSize = (Math.random()*10 + 15) + "px";
+  document.body.appendChild(heart);
+  setTimeout(()=>heart.remove(), 4000);
+}
+</script>
+
+</body>
+</html>
